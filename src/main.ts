@@ -43,11 +43,15 @@ export default class BookSearchPlugin extends Plugin {
     console.log(`Book Search: version ${this.manifest.version} (requires obsidian ${this.manifest.minAppVersion})`);
   }
 
+  onunload() {
+    console.log(`Book Search: unloaded version ${this.manifest.version}`);
+  }
+
   showNotice(message: unknown) {
     try {
       new Notice(message?.toString());
-    } catch {
-      // eslint-disable
+    } catch (err) {
+      console.error('Book Search: failed to display notice', err);
     }
   }
 

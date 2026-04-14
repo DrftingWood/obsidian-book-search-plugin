@@ -105,8 +105,4 @@ export class GoogleBooksApi implements BaseBooksApiImpl {
     // so we need to remove it if it's disabled
     return enabled ? url : url.replace('&edge=curl', '');
   }
-
-  static convertGoogleBookImageURLSize(url: string, zoom: number) {
-    return url.replace(/(&zoom)=\d/, `$1=${zoom}`);
-  }
 }

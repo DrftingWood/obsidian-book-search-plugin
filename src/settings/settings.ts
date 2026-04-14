@@ -66,19 +66,19 @@ export class BookSearchSettingTab extends PluginSettingTab {
     super(app, plugin);
   }
 
-  private createGeneralSettings(containerEl) {
+  private createGeneralSettings(containerEl: HTMLElement) {
     this.createHeader('General Settings', containerEl);
     this.createFileLocationSetting(containerEl);
     this.createFileNameFormatSetting(containerEl);
   }
 
-  private createHeader(title, containerEl) {
+  private createHeader(title: string, containerEl: HTMLElement) {
     const header = document.createDocumentFragment();
     header.createEl('h2', { text: title });
     return new Setting(containerEl).setHeading().setName(header);
   }
 
-  private createFileLocationSetting(containerEl) {
+  private createFileLocationSetting(containerEl: HTMLElement) {
     new Setting(containerEl)
       .setName('New file location')
       .setDesc('New book notes will be placed here.')
@@ -97,7 +97,7 @@ export class BookSearchSettingTab extends PluginSettingTab {
       });
   }
 
-  private createFileNameFormatSetting(containerEl) {
+  private createFileNameFormatSetting(containerEl: HTMLElement) {
     const newFileNameHint = document.createDocumentFragment().createEl('code', {
       text: replaceDateInString(this.plugin.settings.fileNameFormat) || '{{title}} - {{author}}',
     });
@@ -117,7 +117,7 @@ export class BookSearchSettingTab extends PluginSettingTab {
             this.plugin.settings.fileNameFormat = newValue?.trim();
             this.plugin.saveSettings();
 
-            newFileNameHint.innerHTML = replaceDateInString(newValue) || '{{title}} - {{author}}';
+            newFileNameHint.textContent = replaceDateInString(newValue) || '{{title}} - {{author}}';
           });
       });
     containerEl

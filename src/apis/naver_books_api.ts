@@ -4,11 +4,11 @@ import { NaverBookItem, NaverBooksResponse } from './models/naver_books_response
 
 export class NaverBooksApi implements BaseBooksApiImpl {
   constructor(
-    private readonly clientId,
+    private readonly clientId: string,
     private readonly clientSecret: string,
   ) {}
 
-  async getByQuery(query: string) {
+  async getByQuery(query: string): Promise<Book[]> {
     try {
       const params = {
         query,
