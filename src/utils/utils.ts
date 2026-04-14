@@ -25,7 +25,7 @@ export function makeFileName(book: Book, fileNameFormat?: string, extension = 'm
 }
 
 export function changeSnakeCase(book: Book) {
-  return Object.entries(book).reduce((acc, [key, value]) => {
+  return Object.entries(book).reduce<Record<string, unknown>>((acc, [key, value]) => {
     acc[camelToSnakeCase(key)] = value;
     return acc;
   }, {});
@@ -36,9 +36,15 @@ export function applyDefaultFrontMatter(
   frontmatter: FrontMatter | string,
   keyType: DefaultFrontmatterKeyType = DefaultFrontmatterKeyType.snakeCase,
 ) {
-  const frontMater = keyType === DefaultFrontmatterKeyType.camelCase ? book : changeSnakeCase(book);
+  const frontMater = (keyType === DefaultFrontmatterKeyType.camelCase ? book : changeSnakeCase(book)) as Record<
+    string,
+    unknown
+  >;
 
-  const extraFrontMatter = typeof frontmatter === 'string' ? parseFrontMatter(frontmatter) : frontmatter;
+  const extraFrontMatter = (typeof frontmatter === 'string' ? parseFrontMatter(frontmatter) : frontmatter) as Record<
+    string,
+    unknown
+  >;
   for (const key in extraFrontMatter) {
     const value = extraFrontMatter[key]?.toString().trim() ?? '';
     if (frontMater[key] && frontMater[key] !== value) {
@@ -66,8 +72,8 @@ export function replaceVariableSyntax(book: Book, text: string): string {
     .trim();
 }
 
-export function camelToSnakeCase(str) {
-  return str.replace(/[A-Z]/g, letter => `_${letter?.toLowerCase()}`);
+export function camelToSnakeCase(str: string) {
+  return str.replace(/[A-Z]/g, (letter: string) => `_${letter?.toLowerCase()}`);
 }
 
 export function parseFrontMatter(frontMatterString: string) {
@@ -82,7 +88,7 @@ export function parseFrontMatter(frontMatterString: string) {
       const value = item.slice(index + 1)?.trim();
       return [key, value];
     })
-    .reduce((acc, [key, value]) => {
+    .reduce<Record<string, string>>((acc, [key, value]) => {
       if (key) {
         acc[key] = value?.trim() ?? '';
       }
@@ -150,7 +156,7 @@ export function replaceDateInString(input: string) {
   return output;
 }
 
-function replacer(str: string, reg: RegExp, replaceValue) {
+function replacer(str: string, reg: RegExp, replaceValue: string) {
   return str.replace(reg, function () {
     return replaceValue;
   });

@@ -8,10 +8,10 @@ export class CursorJumper {
     if (!activeView) {
       return;
     }
-    const content = await this.app.vault.cachedRead(activeView.file);
-    const indexOffset = content.length + 1;
     const editor = activeView.editor;
     editor.focus();
-    editor.setCursor(indexOffset, 0);
+    const lastLine = editor.lastLine();
+    const lastCh = editor.getLine(lastLine).length;
+    editor.setCursor(lastLine, lastCh);
   }
 }

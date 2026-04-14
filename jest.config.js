@@ -11,7 +11,6 @@ module.exports = {
   moduleNameMapper: {
     '@settings/(.*)': '<rootDir>/src/settings/$1',
     '@models/(.*)': '<rootDir>/src/models/$1',
-    '@editor/(.*)': '<rootDir>/src/editor/$1',
     '@utils/(.*)': '<rootDir>/src/utils/$1',
     '@apis/(.*)': '<rootDir>/src/apis/$1',
     '@src/(.*)': '<rootDir>/src/$1',

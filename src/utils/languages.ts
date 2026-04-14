@@ -1,4 +1,4 @@
-const languages = {
+const languages: Record<string, string> = {
   en: 'English',
   af: 'Afrikaans',
   'ar-dz': 'Arabic (Algeria)',
